@@ -25,7 +25,7 @@ required_restarts(){
 }
 
 deploy(){
-	cd django-notes-app        # ✅ ADD THIS LINE BACK
+	cd django-notes-app  
 	docker build -t notes-app .
 	docker run -d -p 8000:8000 notes-app:latest
 }
@@ -47,6 +47,8 @@ if ! required_restarts; then
 	exit 1
 fi
 
-deploy
+if ! deploy; then
+	echo "Deployment Failed mailing to admin"
+fi
 
 echo "********** DEPLOYEMNT DONE  **********"
